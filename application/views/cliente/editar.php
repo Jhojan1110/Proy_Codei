@@ -1,25 +1,13 @@
-<div class="row mt-4">
-    <div class="col-md-6 offset-md-3">
-        <div class="card shadow-sm">
-            <div class="card-header bg-transparent border-bottom">
-                <h4 class="mb-0">Editar Cliente</h4>
-            </div>
-            <div class="card-body">
-                <form action="<?= base_url('cliente/editar/'.$cliente->id) ?>" method="POST">
-                    <div class="mb-3">
-                        <label class="form-label">Nombre del Cliente</label>
-                        <input type="text" name="nombre" class="form-control" value="<?= $cliente->nombre ?>" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Información de Contacto</label>
-                        <input type="text" name="contacto" class="form-control" value="<?= $cliente->contacto ?>" required>
-                    </div>
-                    <div class="d-flex justify-content-between">
-                        <a href="<?= base_url('cliente') ?>" class="btn btn-secondary">Cancelar</a>
-                        <button type="submit" class="btn btn-primary">Actualizar Cliente</button>
-                    </div>
-                </form>
-            </div>
-        </div>
+<h2 class="text-warning mb-3">Editar Cliente</h2>
+<form action="<?= base_url('cliente/editar/'.$cliente->id) ?>" method="POST" class="w-50 card p-4">
+    <div class="mb-3">
+        <label class="form-label">Nombre:</label>
+        <input type="text" name="nombre" value="<?= $cliente->nombre ?>" class="form-control" required>
     </div>
-</div>
+    <div class="mb-3">
+        <label class="form-label">Contacto:</label>
+        <input type="text" name="contacto" value="<?= $cliente->contacto ?>" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="<?= base_url('cliente') ?>" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -26,7 +26,7 @@ class Proyecto extends CI_Controller {
         if ($this->input->post()) {
             $data = array(
                 'nombre' => $this->input->post('nombre'),
-                'descripcion' => $this->input->post('descripcion'),
+                'descripcion' =>  $this->input->post('descripcion'),
                 'cliente_id' => $this->input->post('cliente_id'),
                 'estado_id' => $this->input->post('estado_id')
             );

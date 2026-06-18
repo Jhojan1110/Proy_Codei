@@ -1,22 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-:root {
-    /* TEMA OSCURO (Por defecto) */
+/* =============================================
+   VARIABLES DE TEMA (Bootstrap data-bs-theme)
+   ============================================= */
+:root[data-bs-theme="dark"] {
     --bs-body-bg: #0f1115;
     --surface-color: #1c1f26;
     --border-color: #2b303b;
     --text-color: #f8f9fa;
-    --accent-color: #0d6efd;
 }
 
-[data-theme="light"] {
-    /* TEMA CLARO */
+:root[data-bs-theme="light"] {
     --bs-body-bg: #f4f7f6;
     --surface-color: #ffffff;
     --border-color: #e2e8f0;
     --text-color: #2b2f3a;
 }
 
+/* =============================================
+   BASE
+   ============================================= */
 body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--bs-body-bg);
@@ -24,64 +27,148 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Superficies (Tarjetas, Tablas, Navbar) */
-.card, .navbar, .table, .modal-content {
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
     background-color: var(--surface-color) !important;
-    border-color: var(--border-color) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    font-weight: 500;
+}
+
+.navbar-brand {
     color: var(--text-color) !important;
 }
 
-.table th, .table td {
-    border-color: var(--border-color);
-    color: var(--text-color);
+/* =============================================
+   CARDS
+   ============================================= */
+.card {
     background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    color: var(--text-color) !important;
 }
 
-.table-hover tbody tr:hover {
+.card-header {
+    background-color: var(--surface-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* =============================================
+   TABLAS
+   ============================================= */
+.table {
+    border-color: var(--border-color);
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+.table thead th {
     background-color: var(--border-color) !important;
     color: var(--text-color) !important;
+    font-weight: 600;
 }
 
-/* Bordes en general */
-.border, .border-bottom, .border-top {
-    border-color: var(--border-color) !important;
+.table-hover tbody tr:hover > * {
+    background-color: rgba(13, 110, 253, 0.06);
 }
 
-/* Inputs y Formularios */
-.form-control, .form-select {
+/* =============================================
+   BOTONES
+   ============================================= */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* =============================================
+   FORMULARIOS (Inputs, Selects)
+   ============================================= */
+.form-control,
+.form-select {
     background-color: var(--bs-body-bg);
-    border-color: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     color: var(--text-color);
 }
 
-.form-control:focus, .form-select:focus {
+.form-control:focus,
+.form-select:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
     background-color: var(--bs-body-bg);
     color: var(--text-color);
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
-/* Botones y Acentos */
-.btn-primary {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
+/* =============================================
+   DROPDOWN MENU
+   ============================================= */
+.dropdown-menu {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
 }
 
-/* Navbar Links */
-.navbar-brand, .nav-link {
-    color: var(--text-color) !important;
+.dropdown-item {
+    color: var(--text-color);
+    font-weight: 500;
 }
 
-/* Toggle Theme Button */
+.dropdown-item:hover {
+    background-color: rgba(13, 110, 253, 0.08);
+    color: var(--text-color);
+}
+
+/* =============================================
+   TOGGLE TEMA
+   ============================================= */
 #theme-toggle {
     cursor: pointer;
-    background: transparent;
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 6px 10px;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(13, 110, 253, 0.08);
+    transform: translateY(-2px);
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-content {
+    background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     color: var(--text-color);
-    border-radius: 5px;
-    padding: 5px 10px;
-    transition: all 0.3s ease;
 }
-#theme-toggle:hover {
-    background-color: var(--border-color);
+
+/* =============================================
+   BORDES
+   ============================================= */
+.border,
+.border-bottom,
+.border-top {
+    border-color: var(--border-color) !important;
 }
